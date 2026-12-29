@@ -1,0 +1,52 @@
+using System;
+
+namespace juniorForDz
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int health = 40;
+            int mana = 70;
+            int barColumn = 8;
+            int summaryRow = 3;
+
+            Console.Write("Health: ");
+            DrawBar(barColumn, 0, health, 10, ConsoleColor.Green);
+
+            Console.Write("Mana:   ");
+            DrawBar(summaryRow, 1, mana, 10, ConsoleColor.Blue);
+
+            Console.SetCursorPosition(0, summaryRow);
+
+            Console.WriteLine($"Health: {health}%");
+            Console.WriteLine($"Mana: {mana}%");
+
+            Console.ReadKey();
+        }
+
+        static void DrawBar(int x, int y, int percent, int length, ConsoleColor color)
+        {
+            Console.SetCursorPosition(x, y);
+
+            int filled = length * percent / 100;
+
+            Console.Write("[");
+
+            Console.ForegroundColor = color;
+
+            for (int i = 0; i < filled; i++)
+                Console.Write("#");
+
+            Console.ForegroundColor = ConsoleColor.Gray;
+
+            for (int i = filled; i < length; i++)
+                Console.Write("_");
+
+            Console.ResetColor();
+            Console.Write("]");
+        }
+
+    }
+    
+}

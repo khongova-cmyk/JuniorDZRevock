@@ -6,47 +6,24 @@ namespace juniorForDz
     {
         static void Main(string[] args)
         {
-            int health = 40;
-            int mana = 70;
-            int barColumn = 8;
-            int summaryRow = 3;
+            int[] numbers = { 1, 2, 3, 4, 5, 6, 7, 8 };
 
-            Console.Write("Health: ");
-            DrawBar(barColumn, 0, health, 10, ConsoleColor.Green);
-
-            Console.Write("Mana:   ");
-            DrawBar(summaryRow, 1, mana, 10, ConsoleColor.Blue);
-
-            Console.SetCursorPosition(0, summaryRow);
-
-            Console.WriteLine($"Health: {health}%");
-            Console.WriteLine($"Mana: {mana}%");
-
-            Console.ReadKey();
+            Shuffle(numbers);
+            Console.WriteLine(string.Join(", ", numbers));
         }
 
-        static void DrawBar(int x, int y, int percent, int length, ConsoleColor color)
+        public static void Shuffle(int[] array)
         {
-            Console.SetCursorPosition(x, y);
+            Random randArray = new Random();
 
-            int filled = length * percent / 100;
-
-            Console.Write("[");
-
-            Console.ForegroundColor = color;
-
-            for (int i = 0; i < filled; i++)
-                Console.Write("#");
-
-            Console.ForegroundColor = ConsoleColor.Gray;
-
-            for (int i = filled; i < length; i++)
-                Console.Write("_");
-
-            Console.ResetColor();
-            Console.Write("]");
+            for (int i = array.Length - 1; i > 0; i--)
+            {
+                int j = randArray.Next(i + 1);
+                int temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+            
         }
-
     }
-    
 }
